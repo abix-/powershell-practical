@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, dev]
     tags: ["v*"]
   pull_request:
 
@@ -21,7 +21,7 @@ jobs:
         run: |
           if ($env:GITHUB_REF -like 'refs/tags/v*') {
             rig ci run --mode release --push-wiki --publish-release --repo abix/powershell-practical
-          } elseif ($env:GITHUB_EVENT_NAME -eq 'push' -and ($env:GITHUB_REF -eq 'refs/heads/main' -or $env:GITHUB_REF -eq 'refs/heads/master')) {
+          } elseif ($env:GITHUB_EVENT_NAME -eq 'push' -and ($env:GITHUB_REF -eq 'refs/heads/main' -or $env:GITHUB_REF -eq 'refs/heads/master' -or $env:GITHUB_REF -eq 'refs/heads/dev')) {
             rig ci run --mode main --push-wiki --publish-release --keep-builds 7 --repo abix/powershell-practical
           } else {
             rig ci run --mode pr
