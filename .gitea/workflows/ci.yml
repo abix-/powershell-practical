@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rig-ci:
+    runs-on: windows
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run DRY rig CI pipeline
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            rig ci run --mode release --push-wiki --publish-release --repo abix/powershell-practical
+          } elseif ($env:GITHUB_EVENT_NAME -eq 'push' -and ($env:GITHUB_REF -eq 'refs/heads/main' -or $env:GITHUB_REF -eq 'refs/heads/master')) {
+            rig ci run --mode main --push-wiki --publish-release --keep-builds 7 --repo abix/powershell-practical
+          } else {
+            rig ci run --mode pr
+          }
