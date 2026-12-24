@@ -25,30 +25,6 @@ The 146 functions increase efficiency, minimize mundane, and create reports. Mos
 ## Random Scripts
 The random scripts were written before I learned about Modules. I haven't needed them in a few years and the ones I still use have been copied into the Aluminium module.
 
-## RouterOS inventory
-
-`tools/Test-MikrotikInventory.ps1` invokes the permanent read-only diagnostic
-and checks the saved router identity and core discovery tables. It requires
-PowerShell 7.5+, OpenSSH, an existing trusted host key and a read-only SSH
-account. Pass `-RouterAddress`, `-Username`, `-IdentityFile` and `-OutputPath`.
-The identity file is passed to SSH; the scripts never read its contents.
-
-Discovery includes DHCP, ARP, IPv6 neighbors, bridge hosts, both wireless
-menus, installed packages and selected service/firewall fields. RouterBOOT
-versions and free storage/memory support upgrade preparation. Updater status
-includes the installed version and any cached download status. Returned
-records are filtered locally to the allowlist before saving. Keep the JSON
-outside public Git. Missing tables remain unverified; stale addresses and
-randomized MACs do not prove a distinct or currently online device. This
-checks discovery evidence, not firmware remediation or external reachability.
-
-Add `-SecurityEvidence` to preserve account logs, device-mode flags, account
-metadata, script/scheduler names and selected DNS/proxy/logging settings.
-These queries use explicit field reads on the router and never retrieve
-script bodies, event actions, configuration exports or credentials. Security
-evidence requires a new output path. RAM logs can be lost on reboot; an unset
-compromise flag cannot establish that a router has never been compromised.
-
 ## Windows security evidence
 
 `tools/Test-WindowsSecurityEvidence.ps1 -OutputPath <new-private-json-path>`
